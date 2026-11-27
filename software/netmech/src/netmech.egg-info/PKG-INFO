@@ -2,7 +2,7 @@ Metadata-Version: 2.4
 Name: netmech
 Version: 0.1.0
 Summary: Falsification-tested estimators for accumulation and advection signatures in air-monitoring networks
-License: MIT (pending project approval)
+License-Expression: MIT
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 License-File: LICENSE
@@ -49,5 +49,5 @@ pytest -q tests
 ## Data restrictions
 See `DATA_RESTRICTIONS.md`. No WBEA data are distributed with this package.
 
-## Licence
-MIT, **pending project approval** (see `LICENSE`).
+## License
+Distributed under the MIT License; see [LICENSE](LICENSE). Third-party data (see [DATA_RESTRICTIONS.md](DATA_RESTRICTIONS.md)) remain subject to their providers' terms and are not relicensed under MIT.

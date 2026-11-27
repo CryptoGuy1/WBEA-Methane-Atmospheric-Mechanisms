@@ -34,5 +34,5 @@ pytest -q tests
 ## Data restrictions
 See `DATA_RESTRICTIONS.md`. No WBEA data are distributed with this package.
 
-## Licence
-MIT, **pending project approval** (see `LICENSE`).
+## License
+Distributed under the MIT License; see [LICENSE](LICENSE). Third-party data (see [DATA_RESTRICTIONS.md](DATA_RESTRICTIONS.md)) remain subject to their providers' terms and are not relicensed under MIT.

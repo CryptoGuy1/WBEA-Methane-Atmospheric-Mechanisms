@@ -23,7 +23,7 @@ Its methodological contribution is to separate three kinds of evidence that are 
 - [Data availability and provenance](#data-availability-and-provenance)
 - [Experiment index](#experiment-index)
 - [Archived versions and safeguards](#archived-versions-and-safeguards)
-- [Citation and licence](#citation-and-licence)
+- [Citation and license](#citation-and-license)
 
 ---
 
@@ -235,8 +235,8 @@ Post-confirmation work (E14, E15 and the publication assets) is developed on sep
 
 ---
 
-## Citation and licence
+## Citation and license
 
 **Citation.** The associated manuscript is in preparation and has not been published. A formal citation will be added when a publication record is available. Until then, please cite this repository by its URL and the specific tag or commit used.
 
-**Licence.** No licence has been granted for this repository. A proposed MIT licence for `software/netmech` is marked as pending approval and not in force.
+**License.** The original software and documentation in this repository are distributed under the MIT License. See [LICENSE](LICENSE). Third-party datasets and external materials remain subject to their respective terms and are not relicensed under MIT.
