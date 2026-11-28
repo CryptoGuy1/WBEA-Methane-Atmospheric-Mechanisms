@@ -127,7 +127,7 @@ pip install -r requirements.txt
 > **Viewing is not reproducing.** Checking out a tag (for example `git checkout e08-confirmation`) gives the exact archived code and outputs. It does not re-execute any analysis, and re-execution needs the restricted WBEA data described below. Frozen records should be inspected, not modified.
 
 ### Level 1: Inspect archived outputs (no restricted data)
-Every experiment's saved results, figures and reports are in the repository and can be read directly. Their integrity can be checked against the checksum files (for example [`confirmation_2026/SHA256SUMS.txt`](experiments/E08_confirmation/confirmation_2026/SHA256SUMS.txt) and the manifests in [`manifests/`](manifests)).
+Every experiment's saved results, figures and reports are in the repository and can be read directly. The SHA-256 checksums in [`experiments/E08_confirmation/confirmation_2026/SHA256SUMS.txt`](experiments/E08_confirmation/confirmation_2026/SHA256SUMS.txt) verify the sealed 2026 input panels, not the generated confirmation outputs. The original confirmation results are preserved in Git at the [`e08-confirmation`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e08-confirmation) tag (commit `4c011a8`), which identifies the archived output versions. This Git record supports verification of output identity and provenance but is not a substitute for an independent output-checksum manifest, and it does not validate the scientific correctness of the outputs. Raw archives and the development panel can be checked against the manifests in [`manifests/`](manifests).
 
 ### Level 2: Run tests
 Tested on a clean copy of `main` with no WBEA data present:
@@ -229,7 +229,7 @@ The parameters were originally estimated from development data (`estimate_params
 | [`e08-confirmation`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e08-confirmation) | The single registered confirmation run and its outputs |
 | Development tags (`e00-feasibility` … `e11-x3`) | Milestones of the development experiments, including failed and unsupported outcomes |
 | [`e12-null-calibration`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e12-null-calibration), [`e13-seasonal-reference-sensitivity`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e13-seasonal-reference-sensitivity), [`e14-crossyear-negative-control`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e14-crossyear-negative-control), [`e15-matched-pair-comparability`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e15-matched-pair-comparability) | Archived states of the post-confirmation experiments |
-| SHA-256 manifests | Checksums of raw archives, derived panels and frozen outputs, recorded in [`manifests/`](manifests) and per-experiment manifest files |
+| SHA-256 manifests | Checksums of raw archives and derived input panels ([`manifests/`](manifests) and [`confirmation_2026/SHA256SUMS.txt`](experiments/E08_confirmation/confirmation_2026/SHA256SUMS.txt)), and of the frozen code, configuration and protocol files ([`FREEZE_RECORD.md`](experiments/E08_confirmation/FREEZE_RECORD.md)). The confirmation outputs are preserved by the `e08-confirmation` tag rather than by a checksum manifest |
 
 Post-confirmation work (E14, E15 and the publication assets) is developed on separate branches and has not been merged into `main`.
 
