@@ -1,0 +1,28 @@
+{
+ "dev_panel_verified": "12/12",
+ "sealed_2026_panel_verified": "12/12",
+ "era5_nc_verified": true,
+ "external_derived_verified": "2/2",
+ "convergence_beta_lb_dev": {
+  "full": [
+   -0.0337355305846794,
+   -0.0243949635666694
+  ],
+  "first_1000": [
+   -0.0336953970054626,
+   -0.0242729472849157
+  ],
+  "second_1000": [
+   -0.0337355305846794,
+   -0.024501475858978
+  ]
+ },
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scipy": "1.18.1"
+ },
+ "protocol_commit": "2170f868de833b056f7cc03bab0e3cfc3b2778f4",
+ "branch": "research/e16-ventilation"
+}

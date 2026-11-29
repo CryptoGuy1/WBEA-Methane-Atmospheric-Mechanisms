@@ -1,0 +1,4 @@
+period,full_sample_ok,full_M4_le_M3,full_M3_le_M2,boot_violations_M4_gt_M1,boot_violations_M4_gt_M3,boot_violations_M3_gt_M2
+development_2021_2025,True,True,True,0,0,0
+jan_sep_2021_2025_pooled,True,True,True,0,0,0
+jan_sep_2026,True,True,True,0,0,0
