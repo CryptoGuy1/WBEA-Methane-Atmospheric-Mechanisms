@@ -1,0 +1,94 @@
+{
+ "tercile_cuts_C": [
+  -0.6000000000000014,
+  0.0
+ ],
+ "min_cc_rule": 100,
+ "dev_27pairs_12st_regime_hours": {
+  "unstable": 14229,
+  "neutral": 14399,
+  "stable": 14329,
+  "S_missing": 147
+ },
+ "dev_27pairs_12st_candidate_pairs": 27,
+ "dev_27pairs_12st_common_pairs": [
+  "AMS 1->AMS 11",
+  "AMS 1->AMS 13",
+  "AMS 1->AMS 2",
+  "AMS 1->AMS 23",
+  "AMS 1->AMS 30",
+  "AMS 1->AMS 5",
+  "AMS 11->AMS 13",
+  "AMS 13->AMS 23",
+  "AMS 13->AMS 30",
+  "AMS 2->AMS 11",
+  "AMS 2->AMS 13",
+  "AMS 2->AMS 30",
+  "AMS 2->AMS 5",
+  "AMS 2->AMS 9",
+  "AMS 23->AMS 30",
+  "AMS 5->AMS 11",
+  "AMS 5->AMS 13",
+  "AMS 5->AMS 6",
+  "AMS 5->AMS 7",
+  "AMS 5->AMS 9",
+  "AMS 6->AMS 7",
+  "AMS 9->AMS 11",
+  "AMS 9->AMS 13",
+  "AMS 9->AMS 23",
+  "AMS 9->AMS 30"
+ ],
+ "dev_27pairs_12st_pairs_passing_by_regime": {
+  "unstable": 27,
+  "neutral": 27,
+  "stable": 25
+ },
+ "dev_21pairs_11st_regime_hours": {
+  "unstable": 14229,
+  "neutral": 14399,
+  "stable": 14329,
+  "S_missing": 147
+ },
+ "dev_21pairs_11st_candidate_pairs": 21,
+ "dev_21pairs_11st_common_pairs": [
+  "AMS 1->AMS 11",
+  "AMS 1->AMS 13",
+  "AMS 1->AMS 23",
+  "AMS 1->AMS 30",
+  "AMS 1->AMS 5",
+  "AMS 11->AMS 13",
+  "AMS 13->AMS 23",
+  "AMS 13->AMS 30",
+  "AMS 23->AMS 30",
+  "AMS 5->AMS 11",
+  "AMS 5->AMS 13",
+  "AMS 5->AMS 6",
+  "AMS 5->AMS 7",
+  "AMS 5->AMS 9",
+  "AMS 6->AMS 7",
+  "AMS 9->AMS 11",
+  "AMS 9->AMS 13",
+  "AMS 9->AMS 23",
+  "AMS 9->AMS 30"
+ ],
+ "dev_21pairs_11st_pairs_passing_by_regime": {
+  "unstable": 21,
+  "neutral": 21,
+  "stable": 19
+ },
+ "y2026_21pairs_11st_regime_hours": {
+  "unstable": 3034,
+  "neutral": 1175,
+  "stable": 1675,
+  "S_missing": 668
+ },
+ "y2026_21pairs_11st_candidate_pairs": 21,
+ "y2026_21pairs_11st_common_pairs": [
+  "AMS 9->AMS 30"
+ ],
+ "y2026_21pairs_11st_pairs_passing_by_regime": {
+  "unstable": 21,
+  "neutral": 19,
+  "stable": 1
+ }
+}
