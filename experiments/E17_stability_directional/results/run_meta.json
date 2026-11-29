@@ -1,0 +1,50 @@
+{
+ "protocol_commit": "d3f98df6ef534c8093d94d28881d11d05168d37c",
+ "branch": "research/e17-stability-directional",
+ "head_at_run": "d3f98df6ef534c8093d94d28881d11d05168d37c",
+ "seed": 20261127,
+ "replicates": 2000,
+ "cut_points_C": [
+  -0.6000000000000014,
+  0.0
+ ],
+ "pair_weight_source": "E15 A2b pair_level_all.csv @1788301 (primary network); E05 h2_null_distribution (27-pair comparison)",
+ "overlap_hours": [
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "abs_upar_window": [
+  1.5138657930381214,
+  3.735864522682819
+ ],
+ "runtime_s": 47.3,
+ "python": "3.12.3",
+ "numpy": "2.5.4",
+ "pandas": "3.0.6",
+ "tests_post_run": "60 passed in 22.63s",
+ "pre_run_tests": "E17 8/8 + seal 3/3 passed before production",
+ "data_checksums": {
+  "dev_panel": "12/12 match manifests/dev_panel_SHA256SUMS.txt"
+ },
+ "figures_verified": {
+  "widths_mm": {
+   "e17_stability_directional_contrast": 180,
+   "e17_contrast_robustness": 88,
+   "e17_meteorological_support": 180
+  },
+  "fonts_embedded": true,
+  "clipped_text": 0,
+  "png_dpi": 600
+ }
+}
