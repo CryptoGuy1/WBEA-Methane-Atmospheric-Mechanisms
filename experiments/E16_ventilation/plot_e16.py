@@ -4,7 +4,7 @@ import pathlib, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); im
 HERE = pathlib.Path(__file__).resolve().parent; RES = HERE / "results"; FIG = HERE / "figures"; FIG.mkdir(exist_ok=True); MM = 1 / 25.4
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42, "svg.fonttype": "none",
-                     "mathtext.fontset": "dejavusans", "axes.spines.top": False, "axes.spines.right": False})
+                     "mathtext.fontset": "dejavusans", "axes.spines.top": False, "axes.spines.right": False, "svg.hashsalt": "wbea-e16"})   # fixed SVG ids
 INK = "#1F3B57"; GREY = "0.55"
 def save(fig, name):
     fig.savefig(FIG / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})   # no timestamps: byte-reproducible
