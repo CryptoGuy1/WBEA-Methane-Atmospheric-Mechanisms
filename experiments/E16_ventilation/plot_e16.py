@@ -7,7 +7,8 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.labelsi
                      "mathtext.fontset": "dejavusans", "axes.spines.top": False, "axes.spines.right": False})
 INK = "#1F3B57"; GREY = "0.55"
 def save(fig, name):
-    for ext in ("pdf", "svg"): fig.savefig(FIG / f"{name}.{ext}")
+    fig.savefig(FIG / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})   # no timestamps: byte-reproducible
+    fig.savefig(FIG / f"{name}.svg", metadata={"Date": None})
     fig.savefig(FIG / f"{name}.png", dpi=600, facecolor="white"); plt.close(fig)
 def label(ax, s, x=-0.2, y=1.02): ax.text(x, y, f"({s})", transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom")
 co = pd.read_csv(RES / "regional_coefficients.csv"); fit = pd.read_csv(RES / "regional_model_fit.csv"); con = pd.read_csv(RES / "regional_contrasts.csv")
