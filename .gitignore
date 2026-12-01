@@ -14,3 +14,7 @@ __pycache__/
 !manuscript/figures/**/*.pdf
 !manuscript/data/
 !manuscript/latex_check/*.pdf
+# Approved figure PDFs (vector figures only; no observational data)
+!experiments/E16_ventilation/figures/*.pdf
+!experiments/E17_stability_directional/figures/*.pdf
+!publication/**/*.pdf

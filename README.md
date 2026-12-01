@@ -88,7 +88,7 @@ Confirmation of a statistical pattern, limited calibration under a chosen refere
 - **Freeze record:** [`FREEZE_RECORD.md`](experiments/E08_confirmation/FREEZE_RECORD.md)
 - **Confirmation results:** [`confirmation_2026/`](experiments/E08_confirmation/confirmation_2026)
 - **Post-confirmation evidence:** see the [experiment index](#experiment-index).
-- **Methods figure:** a workflow flowchart prepared for publication is available on the publication branch: [`fig03_flowchart.pdf`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/blob/publication/supplementary-assets/publication/fig03_methods/fig03_flowchart.pdf).
+- **Methods figure:** workflow flowchart: [`fig03_flowchart.pdf`](publication/fig03_methods/fig03_flowchart.pdf).
 
 ---
 
@@ -104,12 +104,13 @@ Confirmation of a statistical pattern, limited calibration under a chosen refere
 | Tests | [`tests/`](tests) and each experiment's `tests/` folder |
 | Reproducibility manifests (SHA-256) | [`manifests/`](manifests) |
 | Synthetic calibration and falsification | [`experiments/E12_h2_synthetic_null_calibration/`](experiments/E12_h2_synthetic_null_calibration) |
-| Sensitivity analyses | [E13](experiments/E13_h2_seasonal_shift_sensitivity) (on `main`); [E14](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/research/e14-h2-empirical-yearswap-null/experiments/E14_h2_empirical_yearswap_null) and [E15](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/research/e15-h2-matched-pair-comparability/experiments/E15_h2_matched_pair_comparability) (on their branches) |
-| Supplementary figures, tables and manifests | [`publication/supplementary/`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/publication/supplementary-assets/publication/supplementary) (branch `publication/supplementary-assets`) |
-| Main-text figures | [`manuscript/figures/`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/manuscript/section2-figures-tables/manuscript/figures) (branch `manuscript/section2-figures-tables`) |
+| Post-confirmation analyses (exploratory) | [E12](experiments/E12_h2_synthetic_null_calibration), [E13](experiments/E13_h2_seasonal_shift_sensitivity), [E14](experiments/E14_h2_empirical_yearswap_null), [E15](experiments/E15_h2_matched_pair_comparability), [E16](experiments/E16_ventilation), [E17](experiments/E17_stability_directional) |
+| Supplementary figures, tables and manifests | [`publication/supplementary/`](publication/supplementary) |
+| Main-text figures | [`manuscript/figures/`](manuscript/figures); methods workflow figure in [`publication/fig03_methods/`](publication/fig03_methods); graphical abstract in [`publication/graphical_abstract/`](publication/graphical_abstract) |
+| Canonical vs superseded assets | [`CANONICAL_ASSETS.md`](CANONICAL_ASSETS.md) |
 | Experiment reports | `experiments/<ID>/REPORT.md` (see the [experiment index](#experiment-index)) |
 | Research decision history | [`DECISION_LOG.md`](DECISION_LOG.md); review records in [`reviews/`](reviews) and [`REVIEW_BACKLOG.md`](REVIEW_BACKLOG.md) |
-| Final experimental audit | [`audit/`](audit) |
+| Audits | [`audit/`](audit) (final experimental audit); [`reviews/FINAL_AUDIT_E16_E17.md`](reviews/FINAL_AUDIT_E16_E17.md) |
 
 ---
 
@@ -137,15 +138,19 @@ Tested on a clean copy of `main` with no WBEA data present:
 | `tests/` | 35 pass; 4 fail because they require the development panel or raw exports |
 | `experiments/E12_h2_synthetic_null_calibration/tests` | 7 pass |
 | `experiments/E13_h2_seasonal_shift_sensitivity/tests` | 4 pass; 2 skip (sealed 2026 panel absent) |
+| `experiments/E14_*`, `E15_*`, `E16_*`, `E17_*` `/tests` | most tests error at setup without data (their fixtures load the restricted panels); 2 pass in each of E14, E15 and E17 |
+
+With the restored, checksum-verified data (Level 3), the combined suite (`tests/` and every `experiments/*/tests`) passes in full: **86 tests**.
 
 ```bash
-python -m pytest -q tests experiments/E12_h2_synthetic_null_calibration/tests experiments/E13_h2_seasonal_shift_sensitivity/tests
+python -m pytest -q tests experiments/*/tests
 ```
 
 ### Level 3: Reproduce development analyses (authorised data required)
 1. Obtain the WBEA hourly exports and ERA5 file listed in [`DATA_PROVENANCE.md`](DATA_PROVENANCE.md), and verify them against [`manifests/`](manifests).
 2. Build the development panel with [`src/build/build_dev_panel.py`](src/build/build_dev_panel.py), then verify it against [`manifests/dev_panel_SHA256SUMS.txt`](manifests/dev_panel_SHA256SUMS.txt).
 3. Run an experiment, for example `python experiments/E04_stability_elasticity/run_e04.py`, and compare its outputs with the archived `results/`.
+4. Post-confirmation analyses (exploratory) run in their own folders: E14 and E15 with `run_e14.py` / `run_e15.py` then `analyze_e14.py` / `analyze_e15.py`; E16 with `run_e16.py regional` and `run_e16.py excursion`; E17 with `run_e17.py`. E16 and E17 figures regenerate byte-identically from saved results with `plot_e16.py` and `plot_e17.py`. E17 reads fixed pair weights from E15 (`pair_level_all.csv`, analysis A2b).
 
 **Note:** the builders and `config/project.toml` contain absolute input paths from the original analysis environment. Point them at your local copies before running.
 
@@ -180,6 +185,7 @@ The parameters were originally estimated from development data (`estimate_params
   - NASA FIRMS VIIRS active-fire detections: a wildfire sensitivity flag.
 - **2026 data status.** The 2026 observations are WBEA monthly validated records and remain subject to WBEA's annual validation.
 - **Data seal.** Confirmation-period data were kept separate from development work under [`SEALED_DATA_POLICY.md`](SEALED_DATA_POLICY.md): designated builders, a code test that fails if development scripts reference sealed paths, and recorded checksums. The seal is procedural and code-enforced, not cryptographic.
+- **WBEA quality codes.** Non-numeric tokens in the exports are treated as missing. WBEA documentation (monthly report, September 2024; glossary) defines `Z` as the daily zero/span check and `C` as calibration. Maintenance (`M` in the reports) appears as `.` in the CSV export, where `.` also marks other invalidated hours; `SP` (2 hours) is undocumented. Because every coded hour was already excluded, this verification does not change any processing decision or result ([`metadata/WBEA_official_code_verification.md`](metadata/WBEA_official_code_verification.md), [`metadata/flag_dictionary.csv`](metadata/flag_dictionary.csv)).
 
 ---
 
@@ -216,8 +222,10 @@ The parameters were originally estimated from development data (`estimate_params
 | E08 post | H1 negative-control and H3 weighting diagnostics | Covariance explanation not supported; AMS 18 dominance | [readme](experiments/E08_post_confirmation_exploratory/README.md) |
 | E12 | Synthetic calibration and falsification | Null calibration inconclusive; seasonal confounding inflates rejection; advected driver detected | [report](experiments/E12_h2_synthetic_null_calibration/REPORT_FOR_MANUSCRIPT_AI.md) |
 | E13 | Season-restricted shift references | Observed D exceeded all 63 and all 93 surrogates (sensitivity only) | [report](experiments/E13_h2_seasonal_shift_sensitivity/E13_REPORT_FOR_MANUSCRIPT_AI.md) |
-| E14 | Cross-year empirical negative controls | 1/20, 2/20 and 0/20 rejections; dependent, descriptive | [report](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/blob/research/e14-h2-empirical-yearswap-null/experiments/E14_h2_empirical_yearswap_null/REPORT.md) (branch) |
-| E15 | Matched-pair comparability | Development–2026 gap not explained by pairs, window or reference; weight-sensitive | [report](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/blob/research/e15-h2-matched-pair-comparability/experiments/E15_h2_matched_pair_comparability/REPORT.md) (branch) |
+| E14 | Cross-year empirical negative controls | 1/20, 2/20 and 0/20 rejections; dependent combinations, descriptive; not a calibration of the 2026 test | [report](experiments/E14_h2_empirical_yearswap_null/REPORT.md) |
+| E15 | Matched-pair comparability | Development–2026 gap not explained by pair set, window or reference; weight-sensitive; temporal comparability descriptive | [report](experiments/E15_h2_matched_pair_comparability/REPORT.md) |
+| E16 | Ventilation-conditioned methane variability | Adjusted BLH association: about −20 ppb per doubling of BLH, consistent across periods; partial R² about 3.8% (modest); stability remains associated; 2026 descriptive; BLH previously examined (not outcome-blind) | [report](experiments/E16_ventilation/REPORT.md) |
+| E17 | Stability-dependent directional contrast | Unstable − stable ΔD = 0.038 (95% CI −0.037 to 0.128) under fixed weights; sensitive to lag weighting and meteorological observation support; 2026 not estimable (support) | [report](experiments/E17_stability_directional/REPORT.md) |
 
 ---
 
@@ -231,7 +239,7 @@ The parameters were originally estimated from development data (`estimate_params
 | [`e12-null-calibration`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e12-null-calibration), [`e13-seasonal-reference-sensitivity`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e13-seasonal-reference-sensitivity), [`e14-crossyear-negative-control`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e14-crossyear-negative-control), [`e15-matched-pair-comparability`](https://github.com/CryptoGuy1/WBEA-Methane-Atmospheric-Mechanisms/tree/e15-matched-pair-comparability) | Archived states of the post-confirmation experiments |
 | SHA-256 manifests | Checksums of raw archives and derived input panels ([`manifests/`](manifests) and [`confirmation_2026/SHA256SUMS.txt`](experiments/E08_confirmation/confirmation_2026/SHA256SUMS.txt)), and of the frozen code, configuration and protocol files ([`FREEZE_RECORD.md`](experiments/E08_confirmation/FREEZE_RECORD.md)). The confirmation outputs are preserved by the `e08-confirmation` tag rather than by a checksum manifest |
 
-Post-confirmation work (E14, E15 and the publication assets) is developed on separate branches and has not been merged into `main`.
+All post-confirmation analyses (E08 post, E12-E17) are exploratory and cannot alter the registered decisions. They address statistical calibration (E12, E14), reference sensitivity (E13), temporal comparability (E15), meteorological association (E16) and meteorological observation support (E17). They do not establish physical transport.
 
 ---
 
