@@ -1,0 +1,53 @@
+{
+ "era5_cell_AMS5": [
+  57.0,
+  -111.5
+ ],
+ "era5_dev_parity_max_abs_diff": 0.0,
+ "S_reference_mean_C": 0.04280526034100466,
+ "S_reference_sd_C": 1.1921145149940864,
+ "core_dev": [
+  "AMS 1",
+  "AMS 2",
+  "AMS 6",
+  "AMS 7",
+  "AMS 11",
+  "AMS 13",
+  "AMS 23"
+ ],
+ "core_2026": [
+  "AMS 1",
+  "AMS 6",
+  "AMS 7",
+  "AMS 11",
+  "AMS 13",
+  "AMS 23"
+ ],
+ "kmin": 5,
+ "AMS5_wind_height": {
+  "columns_present": [
+   "WS20 (km/h)",
+   "WS20 (km/h)__token",
+   "WS20_STD (km/h)",
+   "WS20_STD (km/h)__token",
+   "WS45 (km/h)",
+   "WS45 (km/h)__token",
+   "WS45_STD (km/h)",
+   "WS45_STD (km/h)__token",
+   "WS75 (km/h)",
+   "WS75 (km/h)__token",
+   "WS75_STD (km/h)",
+   "WS75_STD (km/h)__token",
+   "WS90 (km/h)",
+   "WS90 (km/h)__token",
+   "WS90_STD (km/h)",
+   "WS90_STD (km/h)__token"
+  ],
+  "hours": 43104,
+  "valid_20m_hours": 42568,
+  "valid_10m_hours": 0,
+  "missing_hours": 536,
+  "share_of_all_hours_20m": 0.9875649591685226,
+  "share_of_valid_hours_20m": 1.0
+ }
+}
