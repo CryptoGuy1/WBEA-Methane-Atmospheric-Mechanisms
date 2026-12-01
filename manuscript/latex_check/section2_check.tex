@@ -1,0 +1,26 @@
+% Compilation check of Section 2 tables and figures in the Elsevier CAS double-column class (cas-dc 2.3).
+\documentclass[a4paper,fleqn]{cas-dc}
+\usepackage[authoryear]{natbib}
+\usepackage{booktabs,graphicx,tabularx}
+\let\WriteBookmarks\relax
+\shorttitle{WBEA methane: Section 2}
+\shortauthors{B. Nweke}
+\begin{document}
+\let\printorcid\relax
+\title [mode = title]{Section 2 layout check}
+\author[1]{Benjamin Nweke}
+\affiliation[1]{organization={University of Wyoming}, country={USA}}
+\maketitle
+\section{Study area and data}
+Placeholder text for column width. The WBEA network (Fig.~\ref{fig:network}) comprises twelve stations considered in this study (Table~\ref{tab:stations}); datasets and temporal design are summarised in Table~\ref{tab:data}, and data availability in Fig.~\ref{fig:avail}.
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/section2/fig01_wbea_network.pdf}
+\caption{Geographic location and spatial configuration of the Wood Buffalo Environmental Association (WBEA) atmospheric methane monitoring network in northern Alberta, Canada. The maps show the regional location of the study area, the distribution of the 12 monitoring stations, and an enlarged view of the station cluster along the Athabasca River (dashed box). Lines connecting monitoring stations indicate the 21 station pairs eligible for statistical comparison in the 2026 confirmation analysis rather than observed methane transport pathways. The station excluded under the prespecified data-completeness criterion (AMS~2) is shown as an open square. Base data: Natural Earth; station coordinates: WBEA site documents (2024).}\label{fig:network}
+\end{figure*}
+\input{../tables/section2/table01_station_characteristics.tex}
+\input{../tables/section2/table02_data_sources_temporal_design.tex}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/section2/fig02_ch4_availability_2026.pdf}
+\caption{Temporal availability of hourly methane concentration observations across the WBEA monitoring network from January to September 2026. Each cell shows the number of valid hourly observations at a station on one day (proportion of 24~h); under normal operation one hour per day is used for the automated zero/span check, so a normally operating day has 23 valid hours. Fully missing, partially observed and normally observed days are distinguished; the values at right give each station's share of valid hours over the period.}\label{fig:avail}
+\end{figure*}
+\end{document}
