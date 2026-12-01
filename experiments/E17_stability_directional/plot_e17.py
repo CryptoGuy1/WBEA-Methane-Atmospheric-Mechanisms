@@ -7,12 +7,13 @@ HERE = pathlib.Path(__file__).resolve().parent; RES = HERE / "results"; FIG = HE
 ROOT = HERE.parents[1]; E16_COMMIT = "9fa6d77a5b1612225617e119bf03d9ac31dfcd95"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.3,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42, "svg.fonttype": "none",
-                     "mathtext.fontset": "dejavusans", "axes.spines.top": False, "axes.spines.right": False})
+                     "mathtext.fontset": "dejavusans", "axes.spines.top": False, "axes.spines.right": False, "svg.hashsalt": "wbea-e17"})   # fixed SVG ids
 COL = {"unstable": "#D55E00", "neutral": "#7F7F7F", "stable": "#0072B2"}; MK = {"unstable": "o", "neutral": "s", "stable": "^"}; INK = "#1F3B57"
 R = pd.read_csv(RES / "regime_D_by_config.csv"); C = pd.read_csv(RES / "contrasts_by_config.csv"); P = pd.read_csv(RES / "pair_level.csv")
 O = pd.read_csv(RES / "overlap_before_after_restriction.csv"); FD = pd.read_csv(RES / "figure_data_distributions.csv"); meta = json.load(open(RES / "run_meta.json"))
 def save(fig, name):
-    for ext in ("pdf", "svg"): fig.savefig(FIG / f"{name}.{ext}")
+    fig.savefig(FIG / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})   # no timestamps: byte-reproducible
+    fig.savefig(FIG / f"{name}.svg", metadata={"Date": None})
     fig.savefig(FIG / f"{name}.png", dpi=600, facecolor="white"); plt.close(fig)
 def plab(fig, x, y, s): fig.text(x, y, f"({s})", fontsize=8, fontweight="bold", va="top")
 uc = lambda cfg: C[(C.config == cfg) & (C.contrast == "unstable - stable")].iloc[0]
@@ -91,13 +92,13 @@ e16 = pd.read_csv(io.StringIO(subprocess.run(["git", "-C", str(ROOT), "show", f"
 L = "BLH doubling effect (M4), ppb"
 pa = [("Development 2021–2025", "development_2021_2025"), ("Jan–Sep 2021–2025", "jan_sep_2021_2025_pooled"), ("Jan–Sep 2026 (descriptive)", "jan_sep_2026")]
 pb = [("Primary: fixed weights, 19 pairs", "primary"), ("Regime-specific lag weights", "regime_specific_lag_weights"), ("15 pairs, all hours", "B_15pairs_unrestricted"), ("15 pairs, common-support hours", "C_15pairs_restricted")]
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(180 * MM, 58 * MM), gridspec_kw=dict(wspace=1.05, left=0.205, right=0.985, bottom=0.23, top=0.88))
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(180 * MM, 58 * MM), gridspec_kw=dict(wspace=1.05, left=0.205, right=0.985, bottom=0.27, top=0.88))
 a1.axvline(0, color="k", lw=0.6)
 for i, (lab, p) in enumerate(pa):
     e = e16[(e16.period == p) & (e16.contrast == L)].iloc[0]; a1.plot([e.ci_lo, e.ci_hi], [i, i], color=INK, lw=1.0)
     a1.plot(e.estimate, i, "o", ms=4, color=INK, mfc="white" if "2026" in lab else INK)
 a1.set_yticks(range(3), [x[0] for x in pa]); a1.set_ylim(2.6, -0.6); a1.set_xlim(-30, 2); a1.tick_params(axis="y", length=0)
-a1.set_xlabel("CH$_4$ per doubling of BLH (ppb, 95% CI)"); a1.set_title("Regional CH$_4$ anomaly (E16)", fontsize=7, loc="left")
+a1.set_xlabel("Adjusted CH$_4$ anomaly difference\nper doubling of BLH (ppb, 95% CI)"); a1.set_title("Regional CH$_4$ anomaly (E16)", fontsize=7, loc="left")
 a2.axvline(0, color="k", lw=0.6)
 for i, (lab, k) in enumerate(pb):
     e = uc(k); a2.plot([e.ci_lo, e.ci_hi], [i, i], color="k" if k == "primary" else "#0072B2", lw=1.0); a2.plot(e.estimate, i, "D" if k == "primary" else "o", ms=3.8, color="k" if k == "primary" else "#0072B2")
